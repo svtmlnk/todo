@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Список задач</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Нижнее горизонтальное меню: разделы + плеер + тема -->
+    <nav class="navbar" aria-label="Основное меню">
+      <button
+        class="nav-btn active"
+        type="button"
+        data-section="tasks"
+        aria-pressed="true"
+      >
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 5.5h14M3 10h14M3 14.5h9"
+          />
+        </svg>
+        <span>Задачи</span>
+      </button>
+      <button
+        class="nav-btn"
+        type="button"
+        data-section="dash"
+        aria-pressed="false"
+      >
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            d="M4 16.5V10M10 16.5V3.5M16 16.5v-4.5"
+          />
+        </svg>
+        <span>Дашборд</span>
+      </button>
+      <button
+        class="nav-btn"
+        type="button"
+        data-section="credits"
+        aria-pressed="false"
+      >
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+          <circle
+            cx="10"
+            cy="10"
+            r="7.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          />
+          <path
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            d="M10 9v4.6M10 6.4v.2"
+          />
+        </svg>
+        <span>О проекте</span>
+      </button>
+      <div class="nav-sep" aria-hidden="true"></div>
+      <button
+        class="nav-btn"
+        id="player-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="player-panel"
+      >
+        <svg width="19" height="19" viewBox="5 0 20 20" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12.8 3.2v9.1a3 3 0 1 0 1.9 2.8V6.4l3.1-.9V3.2l-5 .9Z"
+          />
+        </svg>
+        <span>Музыка</span>
+      </button>
+      <button class="nav-btn" id="theme" type="button">
+        <svg
+          class="icon-sun"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          aria-hidden="true"
+        >
+          <circle
+            cx="9"
+            cy="9"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <path
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            d="M9 1v1.6M9 15.4V17M1 9h1.6M15.4 9H17M3.3 3.3l1.1 1.1M13.6 13.6l1.1 1.1M14.7 3.3l-1.1 1.1M4.4 13.6l-1.1 1.1"
+          />
+        </svg>
+        <svg
+          class="icon-moon"
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          aria-hidden="true"
+        >
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.5 10.5A6.5 6.5 0 1 1 7.5 2.5a5.2 5.2 0 0 0 8 8Z"
+          />
+        </svg>
+        <span>Тема</span>
+      </button>
+    </nav>
+
+    <!-- Панель плеера (показывается/убирается кнопкой) -->
+    <div
+      class="player-panel"
+      id="player-panel"
+      role="region"
+      aria-label="Музыкальный плеер"
+    >
+      <div class="p-head">
+        <p class="p-title" id="track-title">—</p>
+        <span class="p-index" id="track-index">1 / 3</span>
+      </div>
+      <div class="p-controls">
+        <button
+          class="p-btn"
+          id="prev"
+          type="button"
+          aria-label="Предыдущий трек"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M11.5 2H13v12h-1.5V2ZM3.3 8l6-4.5v9l-6-4.5Z"
+            />
+          </svg>
+        </button>
+        <button class="p-btn main" id="play" type="button" aria-label="Играть">
+          <svg
+            class="icon-play"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path fill="currentColor" d="M4 2.5v11l9-5.5-9-5.5Z" />
+          </svg>
+          <svg
+            class="icon-pause"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            style="display: none"
+          >
+            <path fill="currentColor" d="M3.5 2h3v12h-3V2Zm6 0h3v12h-3V2Z" />
+          </svg>
+        </button>
+        <button
+          class="p-btn"
+          id="next"
+          type="button"
+          aria-label="Следующий трек"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M3 2h1.5v12H3V2Zm9.7 6-6 4.5v-9l6 4.5Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="p-progress"
+        id="progress"
+        role="slider"
+        aria-label="Прогресс трека"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        tabindex="0"
+      >
+        <div class="p-track"><div class="p-fill" id="fill"></div></div>
+      </div>
+    </div>
+
+    <div class="page">
+      <header class="header">
+        <h1 class="title">Задачи</h1>
+        <p class="subtitle" id="date"></p>
+      </header>
+
+      <div style="height: 22px"></div>
+
+      <!-- Раздел 1: задачи -->
+      <section class="section" id="section-tasks">
+        <form class="add-form" id="add-form" novalidate>
+          <input
+            class="add-input"
+            id="add-input"
+            type="text"
+            maxlength="200"
+            placeholder="Что нужно сделать?"
+            autocomplete="off"
+            aria-label="Новая задача"
+          />
+          <button class="add-btn" type="submit">Добавить</button>
+        </form>
+        <ul class="list" id="list" aria-live="polite"></ul>
+        <div class="footer">
+          <span id="counter"></span>
+          <button class="clear-btn" id="clear" type="button">
+            Очистить выполненные
+          </button>
+        </div>
+      </section>
+
+      <!-- Раздел 2: дашборд -->
+      <section class="section" id="section-dash" hidden>
+        <h2 class="section-title">Дашборд</h2>
+        <div class="dash">
+          <div class="ring-wrap">
+            <svg
+              class="ring"
+              id="ring"
+              viewBox="0 0 240 240"
+              role="img"
+              aria-label="Доля выполненных задач"
+            ></svg>
+          </div>
+          <p class="percent" id="percent">0%</p>
+          <p class="percent-sub" id="percent-sub"></p>
+          <div class="stat-grid">
+            <div class="stat">
+              <p class="stat-label">Выполнено сегодня</p>
+              <p class="stat-value" id="stat-today">0</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Осталось выполнить</p>
+              <p class="stat-value" id="stat-left">0</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Всего задач</p>
+              <p class="stat-value small" id="stat-total">0</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Выполнено за всё время</p>
+              <p class="stat-value small" id="stat-alldone">0</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Раздел 3: титры -->
+      <section class="section" id="section-credits" hidden>
+        <h2 class="section-title">Титры</h2>
+        <div class="credits">
+          <p>
+            «Список задач» — простое минималистичное приложение для ведения дел:
+            создавайте задачи, отмечайте выполненные, перетаскивайте их мышкой в
+            нужном порядке. Все данные сохраняются в браузере, музыка играет
+            прямо на странице.
+          </p>
+          <div class="credit-block">
+            <p class="credit-label">Исходный код</p>
+            <a
+              class="gh-link"
+              href="https://github.com"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+                />
+              </svg>
+              github.com
+            </a>
+          </div>
+          <div class="credit-block">
+            <p class="credit-label">Технологии</p>
+            <div class="chips">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript (Vanilla)</span>
+              <span class="chip">LocalStorage API</span>
+              <span class="chip">Drag &amp; Drop API</span>
+              <span class="chip">SVG</span>
+              <span class="chip">HTMLAudio API</span>
+              <span class="chip">Google Fonts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <audio id="audio" preload="metadata" loop></audio>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
